@@ -14,11 +14,9 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) {
-
+        // Komponen
         Label judul = new Label("Aplikasi Sapaan");
-        judul.setStyle(
-                "-fx-font-size: 20px; -fx-font-weight: bold;"
-        );
+        judul.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
         Label labelNama = new Label("Masukkan nama Anda:");
 
@@ -28,47 +26,28 @@ public class MainApp extends Application {
         Button tombolSapa = new Button("Sapa!");
 
         Label hasil = new Label();
-        hasil.setStyle(
-                "-fx-text-fill: #0066cc; -fx-font-size: 16px;"
-        );
+        hasil.setStyle("-fx-text-fill: #0066cc; -fx-font-size: 16px;");
 
+        // Event handler
         tombolSapa.setOnAction(e -> {
-
             String nama = inputNama.getText().trim();
-
             if (nama.isEmpty()) {
-
                 hasil.setText("Nama tidak boleh kosong!");
-                hasil.setStyle(
-                        "-fx-text-fill: red;"
-                );
-
+                hasil.setStyle("-fx-text-fill: red; -fx-font-size: 16px;");
             } else {
-
-                hasil.setText(
-                        "Halo, " + nama + "! Selamat datang di JavaFX."
-                );
-
-                hasil.setStyle(
-                        "-fx-text-fill: #0066cc; -fx-font-size: 16px;"
-                );
+                hasil.setText("Halo, " + nama + "! Selamat datang di JavaFX.");
+                hasil.setStyle("-fx-text-fill: #0066cc; -fx-font-size: 16px;");
             }
         });
 
+        // Layout
         VBox root = new VBox(12);
         root.setPadding(new Insets(24));
         root.setAlignment(Pos.CENTER);
+        root.getChildren().addAll(judul, labelNama, inputNama, tombolSapa, hasil);
 
-        root.getChildren().addAll(
-                judul,
-                labelNama,
-                inputNama,
-                tombolSapa,
-                hasil
-        );
-
+        // Scene & Stage
         Scene scene = new Scene(root, 400, 320);
-
         stage.setTitle("Halo JavaFX");
         stage.setScene(scene);
         stage.show();
